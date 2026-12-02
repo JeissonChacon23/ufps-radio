@@ -5,6 +5,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
+import Statistics from "./pages/Statistics";
 import Events from "./pages/Events";
 import Programs from "./pages/Programs";
 import Podcasts from "./pages/Podcasts";
@@ -18,6 +19,7 @@ export default function App() {
                     <Route path="/login" element={<Login />} />
                     <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
                         <Route path="/inicio" element={<Home />} />
+                        <Route path="/statistics" element={<Statistics />} />
                         <Route path="/events" element={<Events />} />
                         <Route path="/programs" element={<Programs />} />
                         <Route path="/podcasts" element={<Podcasts />} />

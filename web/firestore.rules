@@ -9,7 +9,14 @@ service cloud.firestore {
 
     match /events/{id}      { allow read: if isSignedIn(); allow write: if isAdmin(); }
     match /programs/{id}    { allow read: if true;         allow write: if isAdmin(); }
-    match /podcasts/{id}    { allow read: if isSignedIn(); allow write: if isAdmin(); }
+    match /podcasts/{id} {
+      allow read: if isSignedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['playCount'])
+      );
+    }
     match /careers/{id}     { allow read: if isSignedIn(); allow write: if isAdmin(); }
     match /socialLinks/{id} { allow read: if isSignedIn(); allow write: if isAdmin(); }
     match /config/{id}      { allow read: if isSignedIn(); allow write: if isAdmin(); }
@@ -23,6 +30,21 @@ service cloud.firestore {
           'uid', 'name', 'email', 'profileType', 'careerId', 'departmentId'
         ]);
       allow delete: if isSignedIn() && (id.matches(request.auth.uid + '_.*') || isAdmin());
+    }
+
+    match /appPresence/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isSignedIn()
+        && id.matches(request.auth.uid + '_.*')
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isSignedIn() && (id.matches(request.auth.uid + '_.*') || isAdmin());
+    }
+
+    match /listeningSessions/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin();
     }
 
     match /users/{uid} {

@@ -102,6 +102,7 @@ export function observePodcasts(
                     active,
                     disableReason: typeof data.disableReason === "string" ? data.disableReason : "",
                     disabledAt,
+                    playCount: typeof data.playCount === "number" ? data.playCount : 0,
                 });
 
                 // Automatically index active & ready episodes into Qdrant if not yet synced in this session

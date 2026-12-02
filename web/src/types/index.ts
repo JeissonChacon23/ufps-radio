@@ -53,6 +53,7 @@ export interface Podcast {
     active: boolean; // false when soft-disabled (never hard-deleted)
     disableReason: string;
     disabledAt: Date | null;
+    playCount?: number;
 }
 
 export type PodcastInput = Pick<
@@ -137,6 +138,47 @@ export interface ActiveListenerDevice {
     platform: string;
     name?: string;
     email?: string;
+    profileType?: UserProfileType;
+    careerId?: string | null;
+    departmentId?: string | null;
+}
+
+export type AppActivityType = "live" | "podcast" | "browsing";
+
+export interface AppPresenceRecord {
+    docId: string;
+    uid: string;
+    platform: string;
+    activity: AppActivityType;
+    activeTab: string;
+    programId: string;
+    programName: string;
+    episodeId?: string;
+    lastSeen: Date | null;
+    name?: string;
+    email?: string;
+    profileType?: UserProfileType;
+    careerId?: string | null;
+    departmentId?: string | null;
+}
+
+export type ListeningSessionType = "live" | "podcast" | "app_only";
+
+export interface ListeningSessionRecord {
+    id: string;
+    uid: string;
+    platform: string;
+    type: ListeningSessionType;
+    activeTab: string;
+    programId: string;
+    programName: string;
+    episodeId?: string;
+    dateKey: string; // YYYY-MM-DD (America/Bogota)
+    dayOfWeek: number; // 1 = Lunes ... 7 = Domingo
+    hour: number; // 0...23
+    startedAt: Date | null;
+    lastHeartbeatAt: Date | null;
+    durationSeconds: number;
     profileType?: UserProfileType;
     careerId?: string | null;
     departmentId?: string | null;

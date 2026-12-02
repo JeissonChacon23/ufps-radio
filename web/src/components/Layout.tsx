@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
     { to: "/inicio", label: "Inicio · Audiencia" },
+    { to: "/statistics", label: "Estadísticas" },
     { to: "/events", label: "Eventos" },
     { to: "/programs", label: "Programación" },
     { to: "/podcasts", label: "Podcast" },
